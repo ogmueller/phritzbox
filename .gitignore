@@ -29,6 +29,7 @@ CLAUDE.md
 # frontend
 /app/frontend/node_modules/
 /app/public/frontend/
+/app/frontend/*.tsbuildinfo
 
 ###> symfony/phpunit-bridge ###
 .phpunit
