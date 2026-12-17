@@ -21,15 +21,15 @@
     "symfony/flex": "^2.0",
     "symfony/framework-bundle": "^8.1",
     "symfony/http-client": "^8.0",
-    "symfony/mailer": "8.1.*",
+    "symfony/mailer": "8.2.*",
     "symfony/monolog-bundle": "^4.0",
-    "symfony/property-access": "8.1.*",
-    "symfony/rate-limiter": "8.1.*",
+    "symfony/property-access": "8.2.*",
+    "symfony/rate-limiter": "8.2.*",
     "symfony/runtime": "^8.0",
-    "symfony/security-bundle": "8.1.*",
-    "symfony/serializer": "8.1.*",
+    "symfony/security-bundle": "8.2.*",
+    "symfony/serializer": "8.2.*",
     "symfony/string": "^8.0",
-    "symfony/validator": "8.1.*",
+    "symfony/validator": "8.2.*",
     "symfony/yaml": "^8.0"
   },
   "require-dev": {
@@ -88,7 +88,7 @@
   },
   "extra": {
     "symfony": {
-      "require": "8.1.*",
+      "require": "8.2.*",
       "allow-contrib": true
     }
   }
