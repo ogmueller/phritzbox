@@ -163,17 +163,23 @@ describe('ReportsPage filter persistence', () => {
     await waitFor(() => expect(getStats).toHaveBeenCalled())
     await screen.findByText(/reports\.chartTitle/)
 
-    const [, , currentFrom, currentTo] = getStats.mock.calls[0]
+    const [, , initialFrom] = getStats.mock.calls[0]
     getStats.mockClear()
 
     fireEvent.change(screen.getByLabelText('reports.compareDevice'), { target: { value: '__previous__' } })
     await waitFor(() => expect(getStats.mock.calls.length).toBeGreaterThanOrEqual(2))
 
-    const spanMs = new Date(currentTo as string).getTime() - new Date(currentFrom as string).getTime()
+    // The change reloads both windows and re-resolves the preset against the
+    // clock, so compare with the current window of this reload, not the first
+    // load's: the two differ whenever the click lands in a later second.
     const secondCall = getStats.mock.calls.find(
-      (c) => new Date(c[2] as string).getTime() < new Date(currentFrom as string).getTime(),
+      (c) => new Date(c[2] as string).getTime() < new Date(initialFrom as string).getTime() - 60 * 60 * 1000,
     )
     expect(secondCall, 'a request for the preceding window').toBeTruthy()
+    const currentCall = getStats.mock.calls.find((c) => c !== secondCall)
+    expect(currentCall, 'a reload of the current window').toBeTruthy()
+    const [, , currentFrom, currentTo] = currentCall!
+    const spanMs = new Date(currentTo as string).getTime() - new Date(currentFrom as string).getTime()
     // Same device, same width, immediately before.
     expect(secondCall![0]).toBe('a2')
     expect(new Date(secondCall![2] as string).getTime())
